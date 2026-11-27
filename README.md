@@ -1,4 +1,4 @@
-# Job Tracker
+# Aman's Job Tracker
 
 A full-stack job application tracker built with React, Vite, Node.js, Express, MySQL, JWT and bcrypt.
 
