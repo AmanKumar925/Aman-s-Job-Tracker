@@ -6,6 +6,8 @@ import rateLimit from 'express-rate-limit';
 import db from './db.js';
 import authRoutes from './routes/auth.routes.js';
 import applicationRoutes from './routes/applications.routes.js';
+import { asyncHandler } from './utils/asyncHandler.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
@@ -22,17 +24,16 @@ app.use('/api/auth', rateLimit({
 }));
 
 // check that the backend and MySQL are connected.
-app.get('/api/health', async (req, res) => {
-  try {
-    await db.execute('SELECT 1');
-    res.json({ success: true, message: 'API and MySQL are connected.' });
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ message: 'Could not connect to MySQL.' });
-  }
-});
+app.get('/api/health', asyncHandler(async (req, res) => {
+  await db.execute('SELECT 1');
+  res.json({ success: true, message: 'API and MySQL are connected.' });
+}));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/applications', applicationRoutes);
+
+// Must stay last: JSON 404 for unknown routes, then the central error handler.
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
