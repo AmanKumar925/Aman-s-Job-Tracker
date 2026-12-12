@@ -2,8 +2,8 @@
 
 A full-stack job application tracker. Sign up, log in, then add, edit, filter and delete your applications. Every user only sees their own data.
 
-- **Live app:** `<paste your Vercel URL here>`
-- **API:** `<paste your API URL here>/api/health`
+- **Live app:** https://aman-s-job-tracker.vercel.app
+- **API:** https://job-tracker-api-oszp.onrender.com/api/health
 - **Demo login:** `demo@example.com` / `Demo@12345`
 
 ## Tech stack
