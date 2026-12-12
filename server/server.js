@@ -9,5 +9,5 @@ if (!process.env.JWT_SECRET) {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log('Aman's JobTracker API is running on port ' + PORT);
+  console.log("Aman's JobTracker API is running on port " + PORT);
 });
