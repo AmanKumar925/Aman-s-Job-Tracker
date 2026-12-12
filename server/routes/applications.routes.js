@@ -3,36 +3,18 @@ import db from '../db.js';
 import { checkLogin } from '../middleware/auth.js';
 import { HttpError } from '../utils/HttpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { readApplication, readId } from '../utils/validators.js';
 
 const router = express.Router();
 
 // Every route below needs a logged-in user.
 router.use(checkLogin);
 
-// Check an application sent by the client.
-function checkApplication(data) {
-  const company = String(data.company || '').trim();
-  const role = String(data.role || '').trim();
-  const status = data.status || 'Applied';
-  const appliedDate = data.appliedDate || '';
-  const notes = String(data.notes || '').trim();
-
-  const allowedStatuses = ['Applied', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
-
-  if (!company || !role) {
-    throw new HttpError(400, 'Company and job title are required.');
-  }
-
-  if (!allowedStatuses.includes(status)) {
-    throw new HttpError(400, 'Please choose a valid application status.');
-  }
-
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(appliedDate)) {
-    throw new HttpError(400, 'Please enter a valid application date.');
-  }
-
-  return { company, role, status, appliedDate, notes };
-}
+// Reject a bad :id (e.g. /applications/abc) with a 400 before touching the database.
+router.param('id', (req, res, next, value) => {
+  req.params.id = readId(value); // throws HttpError(400); Express forwards it to errorHandler
+  next();
+});
 
 const SELECT_APPLICATION = `SELECT id, company, role, status,
         DATE_FORMAT(applied_date, '%Y-%m-%d') AS appliedDate,
@@ -68,7 +50,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
 
 // POST /api/applications
 router.post('/', asyncHandler(async (req, res) => {
-  const application = checkApplication(req.body);
+  const application = readApplication(req.body);
 
   const [result] = await db.execute(
     `INSERT INTO applications
@@ -92,7 +74,7 @@ router.post('/', asyncHandler(async (req, res) => {
 
 // PUT /api/applications/:id
 router.put('/:id', asyncHandler(async (req, res) => {
-  const application = checkApplication(req.body);
+  const application = readApplication(req.body);
 
   const [result] = await db.execute(
     `UPDATE applications

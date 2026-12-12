@@ -5,31 +5,15 @@ import { createToken } from '../utils/token.js';
 import { checkLogin } from '../middleware/auth.js';
 import { HttpError } from '../utils/HttpError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { LIMITS, readText, readEmail, readPassword } from '../utils/validators.js';
 
 const router = express.Router();
 
-// Check an email address.
-function validEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
 // POST /api/auth/register
 router.post('/register', asyncHandler(async (req, res) => {
-  const name = String(req.body.name || '').trim();
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
-
-  if (name.length < 2) {
-    throw new HttpError(400, 'Please enter your name.');
-  }
-
-  if (!validEmail(email)) {
-    throw new HttpError(400, 'Please enter a valid email.');
-  }
-
-  if (password.length < 8) {
-    throw new HttpError(400, 'Password must be at least 8 characters.');
-  }
+  const name = readText(req.body.name, 'Name', { required: true, min: 2, max: LIMITS.name });
+  const email = readEmail(req.body.email);
+  const password = readPassword(req.body.password);
 
   const [oldUsers] = await db.execute(
     'SELECT id FROM users WHERE email = ?',
@@ -64,10 +48,10 @@ router.post('/register', asyncHandler(async (req, res) => {
 
 // POST /api/auth/login
 router.post('/login', asyncHandler(async (req, res) => {
-  const email = String(req.body.email || '').trim().toLowerCase();
-  const password = String(req.body.password || '');
+  const email = readText(req.body.email, 'Email', { required: true, max: LIMITS.email }).toLowerCase();
+  const password = req.body.password;
 
-  if (!email || !password) {
+  if (typeof password !== 'string' || password.length === 0) {
     throw new HttpError(400, 'Enter your email and password.');
   }
 
