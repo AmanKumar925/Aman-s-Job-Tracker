@@ -30,7 +30,7 @@ export default function AuthPage({ mode }) {
   return (
     <div className="auth-layout">
       <aside className="auth-aside">
-        <a className="brand brand-light" href="/"><span className="brand-mark"><BriefcaseBusiness size={19} /></span><span>Aman's<span className="brand-accent">JobTracker </span></span></a>
+        <a className="brand brand-light" href="/"><span className="brand-mark"><BriefcaseBusiness size={19} /></span><span>Aman's <span className="brand-accent">JobTracker</span></span></a>
         <div className="aside-copy"><div className="eyebrow eyebrow-light">YOUR NEXT CHAPTER STARTS HERE</div><h1>Make your job search feel a little more <em>in control.</em></h1><p>One calm, clear place to keep every application moving forward.</p>
           <div className="aside-points"><span><CheckCircle2 size={17} /> Know where every application stands</span><span><CheckCircle2 size={17} /> Keep important details in one place</span><span><CheckCircle2 size={17} /> Focus on your next opportunity</span></div>
         </div>
@@ -44,11 +44,11 @@ export default function AuthPage({ mode }) {
           {error && <div className="alert alert-error" role="alert">{error}</div>}
           <form onSubmit={submit} className="auth-form">
             {isSignup && <label className="field"><span>Full name</span><input name="name" value={form.name} onChange={update} autoComplete="name" placeholder="Your name" required minLength="2" maxLength="100" /></label>}
-            <label className="field"><span>Email address</span><input type="email" name="email" value={form.email} onChange={update} autoComplete="email" placeholder="you@example.com" required /></label>
+            <label className="field"><span>Email address</span><input type="email" name="email" value={form.email} onChange={update} autoComplete="email" placeholder="you@example.com" required maxLength="255" /></label>
             <label className="field"><span>Password</span><input type="password" name="password" value={form.password} onChange={update} autoComplete={isSignup ? 'new-password' : 'current-password'} placeholder="At least 8 characters" required minLength="8" maxLength="72" /></label>
             <button className="button button-primary auth-submit" disabled={busy}>{busy ? 'Please wait…' : <>{isSignup ? 'Create account' : 'Sign in'} <ArrowRight size={17} /></>}</button>
           </form>
-          <div className="auth-switch">{isSignup ? 'Already have an account?' : 'New to Careerboard?'} <Link to={isSignup ? '/login' : '/signup'}>{isSignup ? 'Sign in' : 'Create an account'}</Link></div>
+          <div className="auth-switch">{isSignup ? 'Already have an account?' : "New to Aman's JobTracker?"} <Link to={isSignup ? '/login' : '/signup'}>{isSignup ? 'Sign in' : 'Create an account'}</Link></div>
         </div>
         <div className="auth-footnote">Your applications are private to your account.</div>
       </main>
