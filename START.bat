@@ -35,7 +35,7 @@ echo Both start commands have been launched.
 echo Wait until Vite shows its Local URL, then open:
 echo http://localhost:5173
 echo.
-echo Keep both server windows open while using Job Tracker.
+echo Keep both server windows open while using Aman's JobTracker.
 echo You can close this launcher window.
 timeout /t 5
 endlocal
